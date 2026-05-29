@@ -47,6 +47,12 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
+	// Auto-provision a JDK 25 toolchain (via the foojay resolver in settings.gradle)
+	// so the build compiles MC 26.1.2's Java 25 classes without a manual JDK install.
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+
 	sourceCompatibility = JavaVersion.VERSION_25
 	targetCompatibility = JavaVersion.VERSION_25
 
